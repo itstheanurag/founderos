@@ -242,11 +242,14 @@ export function App() {
 
     if (alreadyLoaded) {
       setError(null);
+      window.mindcase?.start?.();
+      window.mindcase?.finish?.();
       return;
     }
 
     async function loadTabData() {
       setError(null);
+      window.mindcase?.start?.();
       try {
         const res = await fetch(config!.dataFile);
         if (!res.ok) throw new Error(`Could not load ${config!.dataFile} (${res.status})`);
@@ -258,6 +261,7 @@ export function App() {
         if (activeTab === 'directories') setDirectories(rows as StartupDirectory[]);
         if (activeTab === 'x-launches') setXLaunches(rows as XLaunch[]);
         if (activeTab === 'alumni') setAlumni(rows as AiLabAlumnus[]);
+        window.mindcase?.finish?.();
       } catch (err) {
         if (!cancelled) {
           setError(err instanceof Error ? err.message : 'Failed to load dataset');
@@ -499,23 +503,13 @@ export function App() {
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e2e8f0] pt-5 text-xs text-[#64748b]">
             <span>© {new Date().getFullYear()} FounderOS. Data sourced from Mindcase public APIs.</span>
-            <span>Free to browse · Export any view as CSV</span>
+            <span>Uses Mindcase badge (bot check + scrambled IP) · Free to browse</span>
           </div>
         </div>
       </footer>
 
-      {/* Floating bottom-right badges (compact on mobile so content stays unobstructed) */}
-      <div className="fixed right-3 bottom-3 z-40 flex flex-col items-end gap-1.5 sm:right-4 sm:bottom-4 sm:gap-2">
-        {/* Replace this placeholder with the exact official badge snippet from mindcase.co/break-the-feed after submitting */}
-        <a
-          href="https://mindcase.co/break-the-feed"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#cbd5e1] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0f172a] shadow-[0_6px_20px_-4px_rgba(15,23,42,0.18)] transition-colors hover:border-[#1d4ed8] hover:text-[#1d4ed8] sm:px-3.5 sm:py-1.5 sm:text-[12px]"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#1d4ed8] sm:h-2 sm:w-2" aria-hidden="true" />
-          Built with Mindcase
-        </a>
+      {/* Floating Buy me a coffee button (Mindcase official badge is injected by badge.js) */}
+      <div className="fixed right-3 bottom-14 z-40 sm:right-4 sm:bottom-16">
         <a
           href="https://buymeacoffee.com/itstheanurag"
           target="_blank"

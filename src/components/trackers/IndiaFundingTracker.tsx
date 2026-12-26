@@ -169,22 +169,34 @@ export function IndiaFundingTracker() {
     let cancelled = false;
     async function load() {
       setError(null);
+      window.mindcase?.start?.();
       try {
         if (subView === 'rounds' && rounds === null) {
           const res = await fetch('/data/india-funding-rounds.json');
           if (!res.ok) throw new Error('Failed to load India Funding Rounds');
           const data = (await res.json()) as IndiaFundingRound[];
-          if (!cancelled) setRounds(data);
+          if (!cancelled) {
+            setRounds(data);
+            window.mindcase?.finish?.();
+          }
         } else if (subView === 'companies' && companies === null) {
           const res = await fetch('/data/india-funding-companies.json');
           if (!res.ok) throw new Error('Failed to load India Funding Companies');
           const data = (await res.json()) as IndiaFundingCompany[];
-          if (!cancelled) setCompanies(data);
+          if (!cancelled) {
+            setCompanies(data);
+            window.mindcase?.finish?.();
+          }
         } else if (subView === 'founders' && founders === null) {
           const res = await fetch('/data/india-funding-founders.json');
           if (!res.ok) throw new Error('Failed to load India Funding Founders');
           const data = (await res.json()) as IndiaFundingFounder[];
-          if (!cancelled) setFounders(data);
+          if (!cancelled) {
+            setFounders(data);
+            window.mindcase?.finish?.();
+          }
+        } else {
+          window.mindcase?.finish?.();
         }
       } catch (err) {
         if (!cancelled) {
