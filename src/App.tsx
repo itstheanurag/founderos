@@ -333,6 +333,17 @@ export function App() {
 
             <div className="flex shrink-0 items-center gap-2">
               <a
+                href="https://buymeacoffee.com/itstheanurag"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[8px] border border-[#f59e0b]/45 bg-[#ffdd00] px-2.5 text-xs font-bold text-[#111827] transition-colors hover:bg-[#ffe438] active:scale-[0.97]"
+                aria-label="Buy me a coffee"
+                title="Buy me a coffee"
+              >
+                <Coffee className="h-3.5 w-3.5" strokeWidth={2.3} />
+                <span className="hidden sm:inline">Coffee</span>
+              </a>
+              <a
                 href="https://github.com/itstheanurag/founderos"
                 target="_blank"
                 rel="noreferrer"
@@ -340,7 +351,7 @@ export function App() {
                 aria-label="Star FounderOS on GitHub"
               >
                 <Star className="h-3.5 w-3.5 fill-[#f59e0b] text-[#d97706]" />
-                Star
+                <span className="hidden sm:inline">Star</span>
               </a>
               <ShareButton />
             </div>
@@ -507,19 +518,6 @@ export function App() {
           </div>
         </div>
       </footer>
-
-      {/* Floating Buy me a coffee button (Mindcase official badge is injected by badge.js) */}
-      <div className="fixed right-3 bottom-14 z-40 sm:right-4 sm:bottom-16">
-        <a
-          href="https://buymeacoffee.com/itstheanurag"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#f59e0b]/40 bg-[#ffdd00] px-2.5 py-1 text-[11px] font-bold text-[#111827] shadow-[0_6px_20px_-4px_rgba(15,23,42,0.2)] transition-transform duration-150 hover:bg-[#ffe438] active:scale-[0.97] sm:px-3.5 sm:py-1.5 sm:text-[12px]"
-        >
-          <Coffee className="h-3 w-3 sm:h-3.5 sm:w-3.5" strokeWidth={2.3} />
-          Buy me a coffee
-        </a>
-      </div>
     </div>
   );
 }
