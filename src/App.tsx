@@ -7,7 +7,6 @@ import {
   Compass,
   Flame,
   IndianRupee,
-  Radar,
   Rocket,
   Share2,
   Star,
@@ -312,9 +311,13 @@ export function App() {
             }}
             className="flex shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1d4ed8]"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0f172a] text-white">
-              <Radar className="h-4 w-4" strokeWidth={2.2} />
-            </span>
+            <img
+              src="/favicon.svg"
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 rounded-lg"
+            />
             <span className="font-display text-[15.5px] font-bold tracking-tight text-[#0f172a]">
               FounderOS
             </span>
@@ -429,9 +432,13 @@ export function App() {
           <div className="grid gap-8 pb-8 sm:grid-cols-2 lg:grid-cols-4">
             <div className="lg:col-span-2">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0f172a] text-white">
-                  <Radar className="h-4 w-4" strokeWidth={2.2} />
-                </span>
+                <img
+                  src="/favicon.svg"
+                  alt=""
+                  width={28}
+                  height={28}
+                  className="h-7 w-7 rounded-lg"
+                />
                 <span className="font-display text-[16px] font-bold text-[#0f172a]">
                   FounderOS
                 </span>
