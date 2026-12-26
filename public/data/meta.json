@@ -1,0 +1,28 @@
+{
+  "mode": "live",
+  "syncedAt": "2026-12-26T09:25:21.420Z",
+  "source": "https://api.mindcase.co",
+  "counts": {
+    "shark-tank": 727,
+    "india-funding": 3000,
+    "directories": 3324,
+    "x-launches": 1000,
+    "alumni": 3182,
+    "yc-founders": 3000,
+    "ai-jobs": 2500
+  },
+  "expectedTotals": {
+    "shark-tank": 727,
+    "india-funding": 3000,
+    "directories": 3324,
+    "x-launches": 1000,
+    "alumni": 3182,
+    "yc-founders": 3000,
+    "ai-jobs": 2500
+  },
+  "subCounts": {
+    "india-funding-rounds": 3000,
+    "india-funding-companies": 3000,
+    "india-funding-founders": 2000
+  }
+}
